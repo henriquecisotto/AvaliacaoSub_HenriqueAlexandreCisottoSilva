@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../estilos/contato.css">
+    <title>Formulário</title>
+</head>
+
+<body>
+    <header>
+        <figure>
+            <img src="../midias/logo.PNG" alt="">
+        </figure>
+        <h1>Cadastro de Leitores</h1>
+        <form action="">
+            <input id="ipPesquisa" type="text" placeholder="Pesquise aqui...">
+        </form>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">Últimas</a></li>
+            <li><a href="#">Política</a></li>
+            <li><a href="#">Economia</a></li>
+            <li><a href="#">Cidades</a></li>
+            <li><a href="#">Esportes</a></li>
+            <li><a href="#">Entretenimento</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="paginas/contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <form id="formCadastro">
+
+            <label>Nome</label>
+            <input type="text" id="nome">
+
+            <label>Email</label>
+            <input type="email" id="email">
+
+            <label>Telefone</label>
+            <input type="tel" id="telefone">
+
+            <label>Endereço</label>
+            <input type="text" id="endereco">
+
+            <label>Data de nascimento</label>
+            <input type="date" id="nascimento">
+
+            <label>Onde nos conheceu</label>
+            <select id="origem">
+                <option value="">Selecione</option>
+                <option value="google">Google</option>
+                <option value="redes_sociais">Redes sociais</option>
+                <option value="indicacao">Indicação de amigos</option>
+                <option value="tv">TV / Rádio</option>
+                <option value="outros">Outros</option>
+            </select>
+
+            <label>Mensagem</label>
+            <input type="text" id="mensagem">
+
+            <label>
+                <input type="checkbox" id="novidades">
+                Desejo receber novidades
+            </label>
+
+            <input type="submit" value="Exibir dados">
+
+        </form>
+
+        <section id="resultado" style="display:none; margin-top:20px;">
+
+            <h2>Confirmação de Dados</h2>
+
+            <p id="rNome"></p>
+            <p id="rEmail"></p>
+            <p id="rTelefone"></p>
+            <p id="rEndereco"></p>
+            <p id="rNascimento"></p>
+            <p id="rOrigem"></p>
+            <p id="rMensagem"></p>
+            <p id="rNovidades"></p>
+
+            <button id="btnConfirmar" type="button">Confirmar dados</button>
+
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById("formCadastro").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            document.getElementById("rNome").textContent =
+                "Nome: " + document.getElementById("nome").value;
+
+            document.getElementById("rEmail").textContent =
+                "Email: " + document.getElementById("email").value;
+
+            document.getElementById("rTelefone").textContent =
+                "Telefone: " + document.getElementById("telefone").value;
+
+            // ✅ CORREÇÃO DA DATA
+            let data = document.getElementById("nascimento").value;
+
+            let partes = data.split("-");
+            let formatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+
+            document.getElementById("rNascimento").textContent =
+                "Data de Nascimento: " + formatada;
+
+            // select correto (texto visível)
+            let select = document.getElementById("origem");
+            document.getElementById("rOrigem").textContent =
+                "Onde nos conheceu: " + select.options[select.selectedIndex].text;
+
+            document.getElementById("rMensagem").textContent =
+                "Mensagem: " + document.getElementById("mensagem").value;
+
+            document.getElementById("rNovidades").textContent =
+                document.getElementById("novidades").checked
+                    ? "Deseja receber novidades: Sim"
+                    : "Deseja receber novidades: Não";
+
+            document.getElementById("formCadastro").style.display = "none";
+            document.getElementById("resultado").style.display = "block";
+        });
+
+        // ✅ botão fora do submit (correto)
+        window.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("btnConfirmar").addEventListener("click", function () {
+                alert("Dados confirmados com sucesso!");
+                window.location.href = "../index.html";
+            });
+        });
+    </script>
+
+</body>
+
+</html>
